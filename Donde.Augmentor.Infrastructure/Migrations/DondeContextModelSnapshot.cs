@@ -26,7 +26,7 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<DateTime>("AddedDate");
 
-                    b.Property<DateTime>("IsActive");
+                    b.Property<bool>("IsActive");
 
                     b.Property<string>("Name");
 
@@ -40,6 +40,8 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.HasIndex("Id")
                         .IsUnique();
+
+                    b.HasIndex("OrganizationId");
 
                     b.ToTable("Audios");
                 });
@@ -51,7 +53,7 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<DateTime>("AddedDate");
 
-                    b.Property<DateTime>("IsActive");
+                    b.Property<bool>("IsActive");
 
                     b.Property<string>("Name");
 
@@ -65,6 +67,8 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.HasIndex("Id")
                         .IsUnique();
+
+                    b.HasIndex("OrganizationId");
 
                     b.ToTable("AugmentImages");
                 });
@@ -84,7 +88,7 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<string>("Description");
 
-                    b.Property<DateTime>("IsActive");
+                    b.Property<bool>("IsActive");
 
                     b.Property<double>("Latitude");
 
@@ -92,12 +96,22 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<Guid>("OrganizationId");
 
+                    b.Property<string>("Title");
+
                     b.Property<DateTime>("UpdatedDate");
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AudioId");
+
+                    b.HasIndex("AugmentImageId");
+
+                    b.HasIndex("AvatarId");
+
                     b.HasIndex("Id")
                         .IsUnique();
+
+                    b.HasIndex("OrganizationId");
 
                     b.ToTable("AugmentObjects");
                 });
@@ -109,7 +123,7 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<DateTime>("AddedDate");
 
-                    b.Property<DateTime>("IsActive");
+                    b.Property<bool>("IsActive");
 
                     b.Property<string>("Name");
 
@@ -124,6 +138,8 @@ namespace Donde.Augmentor.Infrastructure.Migrations
                     b.HasIndex("Id")
                         .IsUnique();
 
+                    b.HasIndex("OrganizationId");
+
                     b.ToTable("Avatars");
                 });
 
@@ -134,7 +150,7 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<DateTime>("AddedDate");
 
-                    b.Property<DateTime>("IsActive");
+                    b.Property<bool>("IsActive");
 
                     b.Property<string>("Name");
 
@@ -157,7 +173,7 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<string>("Email");
 
-                    b.Property<DateTime>("IsActive");
+                    b.Property<bool>("IsActive");
 
                     b.Property<string>("Name");
 
@@ -175,6 +191,53 @@ namespace Donde.Augmentor.Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("Donde.Augmentor.Core.Domain.Models.Audio", b =>
+                {
+                    b.HasOne("Donde.Augmentor.Core.Domain.Models.Organization", "Organization")
+                        .WithMany()
+                        .HasForeignKey("OrganizationId")
+                        .OnDelete(DeleteBehavior.Cascade);
+                });
+
+            modelBuilder.Entity("Donde.Augmentor.Core.Domain.Models.AugmentImage", b =>
+                {
+                    b.HasOne("Donde.Augmentor.Core.Domain.Models.Organization", "Organization")
+                        .WithMany()
+                        .HasForeignKey("OrganizationId")
+                        .OnDelete(DeleteBehavior.Cascade);
+                });
+
+            modelBuilder.Entity("Donde.Augmentor.Core.Domain.Models.AugmentObject", b =>
+                {
+                    b.HasOne("Donde.Augmentor.Core.Domain.Models.Audio", "Audio")
+                        .WithMany()
+                        .HasForeignKey("AudioId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("Donde.Augmentor.Core.Domain.Models.AugmentImage", "AugmentImage")
+                        .WithMany()
+                        .HasForeignKey("AugmentImageId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("Donde.Augmentor.Core.Domain.Models.Avatar", "Avatar")
+                        .WithMany()
+                        .HasForeignKey("AvatarId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("Donde.Augmentor.Core.Domain.Models.Organization", "Organization")
+                        .WithMany()
+                        .HasForeignKey("OrganizationId")
+                        .OnDelete(DeleteBehavior.Cascade);
+                });
+
+            modelBuilder.Entity("Donde.Augmentor.Core.Domain.Models.Avatar", b =>
+                {
+                    b.HasOne("Donde.Augmentor.Core.Domain.Models.Organization", "Organization")
+                        .WithMany()
+                        .HasForeignKey("OrganizationId")
+                        .OnDelete(DeleteBehavior.Cascade);
                 });
 #pragma warning restore 612, 618
         }
