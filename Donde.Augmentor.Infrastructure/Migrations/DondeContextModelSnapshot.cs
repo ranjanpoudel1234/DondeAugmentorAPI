@@ -96,6 +96,8 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<Guid>("OrganizationId");
 
+                    b.Property<string>("Title");
+
                     b.Property<DateTime>("UpdatedDate");
 
                     b.HasKey("Id");
