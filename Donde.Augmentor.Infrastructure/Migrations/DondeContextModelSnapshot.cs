@@ -28,6 +28,8 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<bool>("IsActive");
 
+                    b.Property<string>("MimeType");
+
                     b.Property<string>("Name");
 
                     b.Property<Guid>("OrganizationId");
@@ -55,6 +57,8 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<bool>("IsActive");
 
+                    b.Property<string>("MimeType");
+
                     b.Property<string>("Name");
 
                     b.Property<Guid>("OrganizationId");
@@ -80,7 +84,7 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<DateTime>("AddedDate");
 
-                    b.Property<Guid>("AudioId");
+                    b.Property<Guid?>("AudioId");
 
                     b.Property<Guid>("AugmentImageId");
 
@@ -90,15 +94,17 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<bool>("IsActive");
 
-                    b.Property<double>("Latitude");
+                    b.Property<double?>("Latitude");
 
-                    b.Property<double>("Longitude");
+                    b.Property<double?>("Longitude");
 
                     b.Property<Guid>("OrganizationId");
 
                     b.Property<string>("Title");
 
                     b.Property<DateTime>("UpdatedDate");
+
+                    b.Property<Guid?>("VideoId");
 
                     b.HasKey("Id");
 
@@ -113,6 +119,8 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.HasIndex("OrganizationId");
 
+                    b.HasIndex("VideoId");
+
                     b.ToTable("AugmentObjects");
                 });
 
@@ -124,6 +132,8 @@ namespace Donde.Augmentor.Infrastructure.Migrations
                     b.Property<DateTime>("AddedDate");
 
                     b.Property<bool>("IsActive");
+
+                    b.Property<string>("MimeType");
 
                     b.Property<string>("Name");
 
@@ -150,7 +160,15 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<DateTime>("AddedDate");
 
+                    b.Property<string>("Code");
+
+                    b.Property<string>("EmailAddress");
+
                     b.Property<bool>("IsActive");
+
+                    b.Property<double>("Latitude");
+
+                    b.Property<double>("Longitude");
 
                     b.Property<string>("Name");
 
@@ -193,6 +211,32 @@ namespace Donde.Augmentor.Infrastructure.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("Donde.Augmentor.Core.Domain.Models.Video", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<DateTime>("AddedDate");
+
+                    b.Property<bool>("IsActive");
+
+                    b.Property<string>("MimeType");
+
+                    b.Property<string>("Name");
+
+                    b.Property<Guid>("OrganizationId");
+
+                    b.Property<DateTime>("UpdatedDate");
+
+                    b.Property<string>("Url");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrganizationId");
+
+                    b.ToTable("Videos");
+                });
+
             modelBuilder.Entity("Donde.Augmentor.Core.Domain.Models.Audio", b =>
                 {
                     b.HasOne("Donde.Augmentor.Core.Domain.Models.Organization", "Organization")
@@ -213,8 +257,7 @@ namespace Donde.Augmentor.Infrastructure.Migrations
                 {
                     b.HasOne("Donde.Augmentor.Core.Domain.Models.Audio", "Audio")
                         .WithMany()
-                        .HasForeignKey("AudioId")
-                        .OnDelete(DeleteBehavior.Cascade);
+                        .HasForeignKey("AudioId");
 
                     b.HasOne("Donde.Augmentor.Core.Domain.Models.AugmentImage", "AugmentImage")
                         .WithMany()
@@ -230,9 +273,21 @@ namespace Donde.Augmentor.Infrastructure.Migrations
                         .WithMany()
                         .HasForeignKey("OrganizationId")
                         .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("Donde.Augmentor.Core.Domain.Models.Video", "Video")
+                        .WithMany()
+                        .HasForeignKey("VideoId");
                 });
 
             modelBuilder.Entity("Donde.Augmentor.Core.Domain.Models.Avatar", b =>
+                {
+                    b.HasOne("Donde.Augmentor.Core.Domain.Models.Organization", "Organization")
+                        .WithMany()
+                        .HasForeignKey("OrganizationId")
+                        .OnDelete(DeleteBehavior.Cascade);
+                });
+
+            modelBuilder.Entity("Donde.Augmentor.Core.Domain.Models.Video", b =>
                 {
                     b.HasOne("Donde.Augmentor.Core.Domain.Models.Organization", "Organization")
                         .WithMany()
