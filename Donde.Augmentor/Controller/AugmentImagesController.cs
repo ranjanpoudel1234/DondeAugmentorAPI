@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using AutoMapper.QueryableExtensions;
+using Donde.Augmentor.Core.Domain.Enum;
 using Donde.Augmentor.Core.Domain.Models;
 using Donde.Augmentor.Core.Service.Interfaces.ServiceInterfaces;
 using Donde.Augmentor.Core.Service.Interfaces.ServiceInterfaces.IFileService;
@@ -78,7 +79,7 @@ namespace Donde.Augmentor.Web.Controller
         {
             var organizationId = GetCurrentOrganizationIdOrThrow();
 
-            var fileUploadResult = await _fileProcessingService.UploadImageAsync(Request);
+            var fileUploadResult = await _fileProcessingService.UploadMediaAsync(Request, MediaTypes.Image);
 
             if (fileUploadResult.IsFailure)
                 return StatusCode((int)HttpStatusCode.InternalServerError);
