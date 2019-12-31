@@ -159,7 +159,8 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.HasIndex("AudioId");
 
-                    b.HasIndex("AugmentObjectId");
+                    b.HasIndex("AugmentObjectId")
+                        .IsUnique();
 
                     b.HasIndex("AvatarId");
 
