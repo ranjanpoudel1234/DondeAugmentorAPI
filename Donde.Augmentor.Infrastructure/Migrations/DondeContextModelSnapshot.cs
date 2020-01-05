@@ -218,6 +218,12 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<double>("Latitude");
 
+                    b.Property<string>("LogoMimeType");
+
+                    b.Property<string>("LogoName");
+
+                    b.Property<string>("LogoUrl");
+
                     b.Property<double>("Longitude");
 
                     b.Property<string>("Name");
@@ -321,7 +327,7 @@ namespace Donde.Augmentor.Infrastructure.Migrations
             modelBuilder.Entity("Donde.Augmentor.Core.Domain.Models.AugmentObjectLocation", b =>
                 {
                     b.HasOne("Donde.Augmentor.Core.Domain.Models.AugmentObject", "AugmentObject")
-                        .WithMany()
+                        .WithMany("AugmentObjectLocations")
                         .HasForeignKey("AugmentObjectId")
                         .OnDelete(DeleteBehavior.Cascade);
                 });
@@ -333,7 +339,7 @@ namespace Donde.Augmentor.Infrastructure.Migrations
                         .HasForeignKey("AudioId");
 
                     b.HasOne("Donde.Augmentor.Core.Domain.Models.AugmentObject", "AugmentObject")
-                        .WithMany()
+                        .WithMany("AugmentObjectMedias")
                         .HasForeignKey("AugmentObjectId")
                         .OnDelete(DeleteBehavior.Cascade);
 
