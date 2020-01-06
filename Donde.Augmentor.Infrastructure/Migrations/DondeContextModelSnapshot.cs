@@ -84,23 +84,72 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<DateTime>("AddedDate");
 
-                    b.Property<Guid?>("AudioId");
-
                     b.Property<Guid>("AugmentImageId");
-
-                    b.Property<Guid?>("AvatarId");
 
                     b.Property<string>("Description");
 
                     b.Property<bool>("IsActive");
 
-                    b.Property<double?>("Latitude");
-
-                    b.Property<double?>("Longitude");
-
                     b.Property<Guid>("OrganizationId");
 
                     b.Property<string>("Title");
+
+                    b.Property<int>("Type");
+
+                    b.Property<DateTime>("UpdatedDate");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AugmentImageId");
+
+                    b.HasIndex("Id")
+                        .IsUnique();
+
+                    b.HasIndex("OrganizationId");
+
+                    b.ToTable("AugmentObjects");
+                });
+
+            modelBuilder.Entity("Donde.Augmentor.Core.Domain.Models.AugmentObjectLocation", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<DateTime>("AddedDate");
+
+                    b.Property<Guid>("AugmentObjectId");
+
+                    b.Property<bool>("IsActive");
+
+                    b.Property<double>("Latitude");
+
+                    b.Property<double>("Longitude");
+
+                    b.Property<DateTime>("UpdatedDate");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AugmentObjectId");
+
+                    b.ToTable("AugmentObjectLocations");
+                });
+
+            modelBuilder.Entity("Donde.Augmentor.Core.Domain.Models.AugmentObjectMedia", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<DateTime>("AddedDate");
+
+                    b.Property<Guid?>("AudioId");
+
+                    b.Property<Guid>("AugmentObjectId");
+
+                    b.Property<Guid?>("AvatarId");
+
+                    b.Property<bool>("IsActive");
+
+                    b.Property<int>("MediaType");
 
                     b.Property<DateTime>("UpdatedDate");
 
@@ -110,18 +159,17 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.HasIndex("AudioId");
 
-                    b.HasIndex("AugmentImageId");
+                    b.HasIndex("AugmentObjectId")
+                        .IsUnique();
 
                     b.HasIndex("AvatarId");
 
                     b.HasIndex("Id")
                         .IsUnique();
 
-                    b.HasIndex("OrganizationId");
-
                     b.HasIndex("VideoId");
 
-                    b.ToTable("AugmentObjects");
+                    b.ToTable("AugmentObjectMedias");
                 });
 
             modelBuilder.Entity("Donde.Augmentor.Core.Domain.Models.Avatar", b =>
@@ -160,6 +208,8 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<DateTime>("AddedDate");
 
+                    b.Property<string>("Address");
+
                     b.Property<string>("Code");
 
                     b.Property<string>("EmailAddress");
@@ -168,9 +218,17 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<double>("Latitude");
 
+                    b.Property<string>("LogoMimeType");
+
+                    b.Property<string>("LogoName");
+
+                    b.Property<string>("LogoUrl");
+
                     b.Property<double>("Longitude");
 
                     b.Property<string>("Name");
+
+                    b.Property<int>("Type");
 
                     b.Property<DateTime>("UpdatedDate");
 
@@ -255,23 +313,39 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
             modelBuilder.Entity("Donde.Augmentor.Core.Domain.Models.AugmentObject", b =>
                 {
-                    b.HasOne("Donde.Augmentor.Core.Domain.Models.Audio", "Audio")
-                        .WithMany()
-                        .HasForeignKey("AudioId");
-
                     b.HasOne("Donde.Augmentor.Core.Domain.Models.AugmentImage", "AugmentImage")
                         .WithMany()
                         .HasForeignKey("AugmentImageId")
                         .OnDelete(DeleteBehavior.Cascade);
 
-                    b.HasOne("Donde.Augmentor.Core.Domain.Models.Avatar", "Avatar")
-                        .WithMany()
-                        .HasForeignKey("AvatarId");
-
                     b.HasOne("Donde.Augmentor.Core.Domain.Models.Organization", "Organization")
                         .WithMany()
                         .HasForeignKey("OrganizationId")
                         .OnDelete(DeleteBehavior.Cascade);
+                });
+
+            modelBuilder.Entity("Donde.Augmentor.Core.Domain.Models.AugmentObjectLocation", b =>
+                {
+                    b.HasOne("Donde.Augmentor.Core.Domain.Models.AugmentObject", "AugmentObject")
+                        .WithMany("AugmentObjectLocations")
+                        .HasForeignKey("AugmentObjectId")
+                        .OnDelete(DeleteBehavior.Cascade);
+                });
+
+            modelBuilder.Entity("Donde.Augmentor.Core.Domain.Models.AugmentObjectMedia", b =>
+                {
+                    b.HasOne("Donde.Augmentor.Core.Domain.Models.Audio", "Audio")
+                        .WithMany()
+                        .HasForeignKey("AudioId");
+
+                    b.HasOne("Donde.Augmentor.Core.Domain.Models.AugmentObject", "AugmentObject")
+                        .WithMany("AugmentObjectMedias")
+                        .HasForeignKey("AugmentObjectId")
+                        .OnDelete(DeleteBehavior.Cascade);
+
+                    b.HasOne("Donde.Augmentor.Core.Domain.Models.Avatar", "Avatar")
+                        .WithMany()
+                        .HasForeignKey("AvatarId");
 
                     b.HasOne("Donde.Augmentor.Core.Domain.Models.Video", "Video")
                         .WithMany()
