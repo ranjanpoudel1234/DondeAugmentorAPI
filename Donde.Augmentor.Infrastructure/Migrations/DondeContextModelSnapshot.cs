@@ -179,6 +179,9 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<DateTime>("AddedDate");
 
+                    b.Property<string>("AvatarConfiguration")
+                        .HasColumnType("jsonb");
+
                     b.Property<bool>("IsActive");
 
                     b.Property<string>("MimeType");
@@ -186,6 +189,10 @@ namespace Donde.Augmentor.Infrastructure.Migrations
                     b.Property<string>("Name");
 
                     b.Property<Guid>("OrganizationId");
+
+                    b.Property<string>("TextureFileName");
+
+                    b.Property<string>("TextureFileUrl");
 
                     b.Property<DateTime>("UpdatedDate");
 
@@ -238,35 +245,6 @@ namespace Donde.Augmentor.Infrastructure.Migrations
                         .IsUnique();
 
                     b.ToTable("Organizations");
-                });
-
-            modelBuilder.Entity("Donde.Augmentor.Core.Domain.Models.User", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd();
-
-                    b.Property<DateTime>("AddedDate");
-
-                    b.Property<string>("Email");
-
-                    b.Property<bool>("IsActive");
-
-                    b.Property<string>("Name");
-
-                    b.Property<Guid>("OrganizationId");
-
-                    b.Property<string>("Password");
-
-                    b.Property<string>("Phone");
-
-                    b.Property<DateTime>("UpdatedDate");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Id")
-                        .IsUnique();
-
-                    b.ToTable("Users");
                 });
 
             modelBuilder.Entity("Donde.Augmentor.Core.Domain.Models.Video", b =>
