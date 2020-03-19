@@ -26,7 +26,7 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<DateTime>("AddedDate");
 
-                    b.Property<bool>("IsActive");
+                    b.Property<bool>("IsDeleted");
 
                     b.Property<string>("MimeType");
 
@@ -55,7 +55,7 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<DateTime>("AddedDate");
 
-                    b.Property<bool>("IsActive");
+                    b.Property<bool>("IsDeleted");
 
                     b.Property<string>("MimeType");
 
@@ -88,7 +88,7 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<string>("Description");
 
-                    b.Property<bool>("IsActive");
+                    b.Property<bool>("IsDeleted");
 
                     b.Property<Guid>("OrganizationId");
 
@@ -119,7 +119,7 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<Guid>("AugmentObjectId");
 
-                    b.Property<bool>("IsActive");
+                    b.Property<bool>("IsDeleted");
 
                     b.Property<double>("Latitude");
 
@@ -147,7 +147,7 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<Guid?>("AvatarId");
 
-                    b.Property<bool>("IsActive");
+                    b.Property<bool>("IsDeleted");
 
                     b.Property<int>("MediaType");
 
@@ -182,7 +182,7 @@ namespace Donde.Augmentor.Infrastructure.Migrations
                     b.Property<string>("AvatarConfiguration")
                         .HasColumnType("jsonb");
 
-                    b.Property<bool>("IsActive");
+                    b.Property<bool>("IsDeleted");
 
                     b.Property<string>("MimeType");
 
@@ -221,7 +221,7 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<string>("EmailAddress");
 
-                    b.Property<bool>("IsActive");
+                    b.Property<bool>("IsDeleted");
 
                     b.Property<double>("Latitude");
 
@@ -254,7 +254,7 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<DateTime>("AddedDate");
 
-                    b.Property<bool>("IsActive");
+                    b.Property<bool>("IsDeleted");
 
                     b.Property<string>("MimeType");
 
