@@ -38,7 +38,7 @@ namespace Donde.Augmentor.Infrastructure.Migrations.DondeIdentity
 
                     b.Property<string>("FullName");
 
-                    b.Property<bool>("IsActive");
+                    b.Property<bool>("IsDeleted");
 
                     b.Property<bool>("LockoutEnabled");
 
