@@ -258,8 +258,6 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<string>("City");
 
-                    b.Property<string>("EmailAddress");
-
                     b.Property<bool>("IsDeleted");
 
                     b.Property<string>("LogoMimeType");
@@ -326,7 +324,7 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.HasIndex("OrganizationId");
 
-                    b.ToTable("Site");
+                    b.ToTable("Sites");
                 });
 
             modelBuilder.Entity("Donde.Augmentor.Core.Domain.Models.Video", b =>
