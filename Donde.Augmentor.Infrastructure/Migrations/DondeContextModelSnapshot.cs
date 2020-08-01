@@ -256,15 +256,9 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<DateTime>("AddedDate");
 
-                    b.Property<string>("Address");
-
-                    b.Property<string>("Code");
-
-                    b.Property<string>("EmailAddress");
+                    b.Property<string>("City");
 
                     b.Property<bool>("IsDeleted");
-
-                    b.Property<double>("Latitude");
 
                     b.Property<string>("LogoMimeType");
 
@@ -272,17 +266,65 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<string>("LogoUrl");
 
-                    b.Property<double>("Longitude");
-
                     b.Property<string>("Name");
+
+                    b.Property<string>("ShortName");
+
+                    b.Property<string>("State");
+
+                    b.Property<string>("StreetAddress1");
+
+                    b.Property<string>("StreetAddress2");
 
                     b.Property<int>("Type");
 
                     b.Property<DateTime>("UpdatedDate");
 
+                    b.Property<string>("Zip");
+
                     b.HasKey("Id");
 
                     b.ToTable("Organizations");
+                });
+
+            modelBuilder.Entity("Donde.Augmentor.Core.Domain.Models.Site", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<DateTime>("AddedDate");
+
+                    b.Property<string>("City");
+
+                    b.Property<bool>("IsDeleted");
+
+                    b.Property<double>("Latitude");
+
+                    b.Property<double>("Longitude");
+
+                    b.Property<string>("Name");
+
+                    b.Property<Guid>("OrganizationId");
+
+                    b.Property<string>("ShortName");
+
+                    b.Property<string>("State");
+
+                    b.Property<string>("StreetAddress1");
+
+                    b.Property<string>("StreetAddress2");
+
+                    b.Property<int>("Type");
+
+                    b.Property<DateTime>("UpdatedDate");
+
+                    b.Property<string>("Zip");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OrganizationId");
+
+                    b.ToTable("Sites");
                 });
 
             modelBuilder.Entity("Donde.Augmentor.Core.Domain.Models.Video", b =>
@@ -394,6 +436,14 @@ namespace Donde.Augmentor.Infrastructure.Migrations
                     b.HasOne("Donde.Augmentor.Core.Domain.Models.AugmentObject", "AugmentObject")
                         .WithMany()
                         .HasForeignKey("AugmentObjectId")
+                        .OnDelete(DeleteBehavior.Cascade);
+                });
+
+            modelBuilder.Entity("Donde.Augmentor.Core.Domain.Models.Site", b =>
+                {
+                    b.HasOne("Donde.Augmentor.Core.Domain.Models.Organization")
+                        .WithMany("Sites")
+                        .HasForeignKey("OrganizationId")
                         .OnDelete(DeleteBehavior.Cascade);
                 });
 
