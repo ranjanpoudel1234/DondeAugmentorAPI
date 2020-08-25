@@ -40,8 +40,6 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<DateTime>("UpdatedDate");
 
-                    b.Property<string>("Url");
-
                     b.HasKey("Id");
 
                     b.HasIndex("OrganizationId");
@@ -69,8 +67,6 @@ namespace Donde.Augmentor.Infrastructure.Migrations
                     b.Property<Guid>("OrganizationId");
 
                     b.Property<DateTime>("UpdatedDate");
-
-                    b.Property<string>("Url");
 
                     b.HasKey("Id");
 
@@ -195,8 +191,6 @@ namespace Donde.Augmentor.Infrastructure.Migrations
                     b.Property<string>("TextureFileUrl");
 
                     b.Property<DateTime>("UpdatedDate");
-
-                    b.Property<string>("Url");
 
                     b.HasKey("Id");
 
@@ -347,8 +341,6 @@ namespace Donde.Augmentor.Infrastructure.Migrations
                     b.Property<string>("LogoMimeType");
 
                     b.Property<string>("LogoName");
-
-                    b.Property<string>("LogoUrl");
 
                     b.Property<string>("Name");
 
@@ -543,8 +535,6 @@ namespace Donde.Augmentor.Infrastructure.Migrations
                     b.Property<Guid>("OrganizationId");
 
                     b.Property<DateTime>("UpdatedDate");
-
-                    b.Property<string>("Url");
 
                     b.HasKey("Id");
 
