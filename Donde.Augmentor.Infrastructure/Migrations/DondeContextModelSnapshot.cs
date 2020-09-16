@@ -26,6 +26,10 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<DateTime>("AddedDate");
 
+                    b.Property<string>("Extension");
+
+                    b.Property<Guid>("FileId");
+
                     b.Property<bool>("IsDeleted");
 
                     b.Property<string>("MimeType");
@@ -35,8 +39,6 @@ namespace Donde.Augmentor.Infrastructure.Migrations
                     b.Property<Guid>("OrganizationId");
 
                     b.Property<DateTime>("UpdatedDate");
-
-                    b.Property<string>("Url");
 
                     b.HasKey("Id");
 
@@ -52,6 +54,10 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<DateTime>("AddedDate");
 
+                    b.Property<string>("Extension");
+
+                    b.Property<Guid>("FileId");
+
                     b.Property<bool>("IsDeleted");
 
                     b.Property<string>("MimeType");
@@ -61,8 +67,6 @@ namespace Donde.Augmentor.Infrastructure.Migrations
                     b.Property<Guid>("OrganizationId");
 
                     b.Property<DateTime>("UpdatedDate");
-
-                    b.Property<string>("Url");
 
                     b.HasKey("Id");
 
@@ -170,6 +174,10 @@ namespace Donde.Augmentor.Infrastructure.Migrations
                     b.Property<string>("AvatarConfiguration")
                         .HasColumnType("jsonb");
 
+                    b.Property<string>("Extension");
+
+                    b.Property<Guid>("FileId");
+
                     b.Property<bool>("IsDeleted");
 
                     b.Property<string>("MimeType");
@@ -183,8 +191,6 @@ namespace Donde.Augmentor.Infrastructure.Migrations
                     b.Property<string>("TextureFileUrl");
 
                     b.Property<DateTime>("UpdatedDate");
-
-                    b.Property<string>("Url");
 
                     b.HasKey("Id");
 
@@ -328,11 +334,13 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<bool>("IsDeleted");
 
+                    b.Property<string>("LogoExtension");
+
+                    b.Property<Guid>("LogoFileId");
+
                     b.Property<string>("LogoMimeType");
 
                     b.Property<string>("LogoName");
-
-                    b.Property<string>("LogoUrl");
 
                     b.Property<string>("Name");
 
@@ -514,6 +522,10 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
                     b.Property<DateTime>("AddedDate");
 
+                    b.Property<string>("Extension");
+
+                    b.Property<Guid>("FileId");
+
                     b.Property<bool>("IsDeleted");
 
                     b.Property<string>("MimeType");
@@ -523,8 +535,6 @@ namespace Donde.Augmentor.Infrastructure.Migrations
                     b.Property<Guid>("OrganizationId");
 
                     b.Property<DateTime>("UpdatedDate");
-
-                    b.Property<string>("Url");
 
                     b.HasKey("Id");
 
@@ -725,7 +735,7 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
             modelBuilder.Entity("Donde.Augmentor.Core.Domain.Models.RolesAndPermissions.RolePermission", b =>
                 {
-                    b.HasOne("Donde.Augmentor.Core.Domain.Models.RolesAndPermissions.Permission")
+                    b.HasOne("Donde.Augmentor.Core.Domain.Models.RolesAndPermissions.Permission", "Permission")
                         .WithMany("Roles")
                         .HasForeignKey("PermissionId")
                         .OnDelete(DeleteBehavior.Cascade);
@@ -751,7 +761,7 @@ namespace Donde.Augmentor.Infrastructure.Migrations
 
             modelBuilder.Entity("Donde.Augmentor.Core.Domain.Models.RolesAndPermissions.UserRole", b =>
                 {
-                    b.HasOne("Donde.Augmentor.Core.Domain.Models.RolesAndPermissions.Role")
+                    b.HasOne("Donde.Augmentor.Core.Domain.Models.RolesAndPermissions.Role", "Role")
                         .WithMany("Users")
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Cascade);
